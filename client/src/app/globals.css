@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #111111;
+  --color-brand: #FACC15;
+  --color-brand-dark: #EAB308;
+  --color-brand-soft: #FEF9C3;
+  --color-subtle: #F5F5F4;
+  --color-line: #E7E5E4;
+  --color-muted: #57534E;
+
+  --font-sans: var(--font-inter), var(--font-deva), sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+html {
+  /* Keep hash targets clear of the 64px sticky header. */
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
+@keyframes swing-a { from { transform: rotate(-5deg); } to { transform: rotate(-1deg); } }
+@keyframes swing-b { from { transform: rotate(5deg); } to { transform: rotate(1deg); } }
+
+.swing-a { transform-origin: 50% 0; animation: swing-a 3.2s ease-in-out infinite alternate; }
+.swing-b { transform-origin: 50% 0; animation: swing-b 3.8s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  .swing-a, .swing-b { animation: none; }
+}
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.page-enter { animation: page-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter { animation: none; }
+}
