@@ -1,9 +1,9 @@
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import { MarketingNav } from "@/components/layout/MarketingNav";
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <SiteHeader />
+      <MarketingNav />
       {children}
     </>
   );
