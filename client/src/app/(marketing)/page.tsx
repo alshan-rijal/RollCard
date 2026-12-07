@@ -1,4 +1,4 @@
-﻿import { Button } from "@/components/ui/ActionButton";
+import { Button } from "@/components/ui/ActionButton";
 import { IdCard } from "@/components/ui/IdCard";
 
 const steps = [
@@ -44,7 +44,7 @@ export default function Home() {
             ID cards for one class section, straight from{" "}
             <span className="bg-brand px-1.5">Excel</span>
           </h1>
-          <p className="max-w-[500px] text-lg leading-relaxed text-muted">
+          <p className="max-w-[500px] text-lg leading-relaxed text-muted-foreground">
             Choose the fields to print, fill in the Excel file RollCard generates, add a ZIP of
             photos named by roll number, and download a print-ready PDF for Class 5-A, then 5-B,
             and so on.
@@ -55,7 +55,7 @@ export default function Home() {
               See how it works
             </a>
           </div>
-          <p className="text-sm text-muted">
+          <p className="text-sm text-muted-foreground">
             Runs in your browser. Student photos and records are not uploaded.
           </p>
         </div>
@@ -79,7 +79,7 @@ export default function Home() {
             <div key={s.n} className="border-t-2 border-ink pt-5">
               <div className="mb-2.5 font-mono text-sm font-semibold">{s.n}</div>
               <h3 className="mb-2 text-xl font-semibold">{s.title}</h3>
-              <p className="leading-relaxed text-muted">{s.text}</p>
+              <p className="leading-relaxed text-muted-foreground">{s.text}</p>
             </div>
           ))}
         </div>
@@ -92,14 +92,14 @@ export default function Home() {
           {faqs.map((f) => (
             <details key={f.q} className="border-t border-line">
               <summary className="cursor-pointer py-5 text-[17px] font-semibold">{f.q}</summary>
-              <p className="max-w-[640px] pb-5 leading-relaxed text-muted">{f.a}</p>
+              <p className="max-w-[640px] pb-5 leading-relaxed text-muted-foreground">{f.a}</p>
             </details>
           ))}
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="mx-auto max-w-[1120px] border-t border-line px-8 py-6 text-sm text-muted">
+      <footer className="mx-auto max-w-[1120px] border-t border-line px-8 py-6 text-sm text-muted-foreground">
         © RollCard
       </footer>
     </main>

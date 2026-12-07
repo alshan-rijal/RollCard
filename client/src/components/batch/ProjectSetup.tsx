@@ -1,9 +1,10 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
-import { db, type OrgType, type Project } from "@/lib/db";
+import { toast } from "sonner";
+import { db, setActiveProject, type OrgType, type Project } from "@/lib/db";
 import { FIELDS, LABELS, defaultFields } from "@/lib/fields";
-import { Button } from "@/components/ui/ActionButton";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/TextField";
 
 type Props = { initial?: Project; onDone?: () => void };
@@ -35,8 +36,14 @@ export function ProjectSetup({ initial, onDone }: Props) {
       subLabel: l.sub,
       fields,
     };
-    if (initial) await db.projects.update(initial.id, data);
-    else await db.projects.add({ ...data, createdAt: Date.now() });
+    if (initial) {
+      await db.projects.update(initial.id, data);
+      toast.success("Project updated");
+    } else {
+      const id = await db.projects.add({ ...data, createdAt: Date.now() });
+      await setActiveProject(id);
+      toast.success("Project created");
+    }
     setSaving(false);
     onDone?.();
   }
@@ -58,7 +65,7 @@ export function ProjectSetup({ initial, onDone }: Props) {
             <label
               key={t}
               className={`cursor-pointer rounded-lg border px-4 py-3 text-[15px] font-semibold ${
-                orgType === t ? "border-2 border-ink bg-brand-soft" : "border-stone-300"
+                orgType === t ? "border-2 border-brand bg-secondary" : "border-input"
               }`}
             >
               <input
@@ -69,7 +76,7 @@ export function ProjectSetup({ initial, onDone }: Props) {
                 onChange={() => changeType(t)}
               />
               {t === "school" ? "School" : "Office"}
-              <span className="block text-xs font-normal text-muted">
+              <span className="block text-xs font-normal text-muted-foreground">
                 {LABELS[t].group} / {LABELS[t].sub}
               </span>
             </label>
@@ -79,7 +86,7 @@ export function ProjectSetup({ initial, onDone }: Props) {
 
       <fieldset>
         <legend className="mb-1 text-sm font-semibold">Fields to show on the card</legend>
-        <p className="mb-3 text-sm text-muted">
+        <p className="mb-3 text-sm text-muted-foreground">
           Your Excel template will have only these columns. {LABELS[orgType].group} and{" "}
           {LABELS[orgType].sub.toLowerCase()} come from each section, so you don&apos;t type them in.
         </p>
@@ -90,18 +97,18 @@ export function ProjectSetup({ initial, onDone }: Props) {
               <label
                 key={f.id}
                 className={`flex items-center gap-3 rounded-lg border px-4 py-3 text-[15px] ${
-                  on ? "border-ink bg-brand-soft" : "border-stone-300"
+                  on ? "border-brand bg-secondary" : "border-input"
                 } ${f.required ? "cursor-not-allowed" : "cursor-pointer"}`}
               >
                 <input
                   type="checkbox"
-                  className="h-4 w-4 accent-ink"
+                  className="h-4 w-4 accent-primary"
                   checked={on}
                   disabled={f.required}
                   onChange={() => toggle(f.id)}
                 />
                 {f.label}
-                {f.required && <span className="ml-auto text-xs text-muted">Always on</span>}
+                {f.required && <span className="ml-auto text-xs text-muted-foreground">Always on</span>}
               </label>
             );
           })}
@@ -109,7 +116,7 @@ export function ProjectSetup({ initial, onDone }: Props) {
       </fieldset>
 
       <div className="flex items-center gap-4">
-        <Button type="submit" disabled={saving}>
+        <Button type="submit" disabled={saving} className="h-11 px-5">
           {initial ? "Save changes" : "Create project"}
         </Button>
         {initial && (

@@ -133,12 +133,12 @@ export function FileDropzone({
   }
 
   return (
-    <Card className={cn("w-full max-w-xl gap-5 border border-line shadow-none ring-0", className)}>
+    <Card className={cn("w-full max-w-xl gap-5 shadow-none ring-0", className)}>
       <CardHeader>
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-col gap-1">
             <h2 className="text-base font-semibold tracking-tight">{title}</h2>
-            {description && <p className="text-sm leading-relaxed text-muted">{description}</p>}
+            {description && <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>}
           </div>
           {!single && files.length > 0 && (
             <Badge variant="secondary" className="shrink-0 tabular-nums">
@@ -159,26 +159,26 @@ export function FileDropzone({
             onDragOver={(e) => e.preventDefault()}
             onDrop={onDrop}
             className={cn(
-              "flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed py-10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+              "flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed py-10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
               dragging
-                ? "border-brand bg-brand-soft"
-                : "border-stone-300 bg-subtle hover:border-stone-400",
+                ? "border-brand bg-secondary"
+                : "border-input bg-secondary hover:border-muted-foreground/50",
             )}
           >
-            <span className="flex size-11 items-center justify-center rounded-xl border border-line bg-white">
+            <span className="flex size-11 items-center justify-center rounded-xl border bg-background">
               <CloudUpload className="size-5" aria-hidden="true" />
             </span>
             <span className="flex flex-col items-center gap-1 text-center">
               <span className="text-sm font-semibold">
                 {dragging ? "Release to add" : "Drag and drop, or click to choose"}
               </span>
-              <span className="text-xs text-muted">{acceptedLabel}</span>
+              <span className="text-xs text-muted-foreground">{acceptedLabel}</span>
             </span>
           </button>
         )}
 
         {rejected.length > 0 && (
-          <ul role="alert" className="flex flex-col gap-1.5 text-sm text-red-600">
+          <ul role="alert" className="flex flex-col gap-1.5 text-sm text-destructive">
             {rejected.map((r, i) => (
               <li key={`${r.name}-${i}`} className="flex items-start gap-2">
                 <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
@@ -195,18 +195,18 @@ export function FileDropzone({
             {files.map((f, i) => (
               <li
                 key={`${f.name}-${f.size}`}
-                className="flex items-center gap-3 rounded-lg border border-line px-3 py-2.5"
+                className="flex items-center gap-3 rounded-lg border px-3 py-2.5"
               >
                 <Glyph name={f.name} />
                 <div className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate text-sm font-medium">{f.name}</span>
-                  <span className="text-xs text-muted">{formatBytes(f.size)}</span>
+                  <span className="text-xs text-muted-foreground">{formatBytes(f.size)}</span>
                 </div>
                 <button
                   type="button"
                   aria-label={`Remove ${f.name}`}
                   onClick={() => removeFile(i)}
-                  className="-mr-1 flex size-9 items-center justify-center rounded-md text-muted hover:bg-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
+                  className="-mr-1 flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <X className="size-4" aria-hidden="true" />
                 </button>
@@ -216,14 +216,14 @@ export function FileDropzone({
         )}
 
         {!single && files.length > 1 && (
-          <p className="text-xs text-muted">
+          <p className="text-xs text-muted-foreground">
             {files.length} files · {formatBytes(totalSize)} total
           </p>
         )}
       </CardContent>
 
       <CardFooter className="flex flex-wrap items-center justify-between gap-3">
-        <span className="flex items-center gap-1.5 text-xs text-muted">
+        <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <Lock className="size-3" aria-hidden="true" />
           Stays on this device
         </span>

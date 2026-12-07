@@ -1,34 +1,116 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@theme inline {
-  /* RollCard tokens */
-  --color-ink: #111111;
-  --color-brand: #FACC15;
-  --color-brand-dark: #EAB308;
-  --color-brand-soft: #FEF9C3;
-  --color-subtle: #F5F5F4;
-  --color-line: #E7E5E4;
-  --color-muted: #57534E;
+/* Class-based dark mode, driven by the dashboard's `.dark` wrapper. */
+@custom-variant dark (&:where(.dark, .dark *));
 
-  /* shadcn tokens mapped to the theme */
-  --color-background: #FFFFFF;
-  --color-foreground: #111111;
-  --color-card: #FFFFFF;
-  --color-card-foreground: #111111;
-  --color-popover: #FFFFFF;
-  --color-popover-foreground: #111111;
-  --color-primary: #111111;
-  --color-primary-foreground: #FFFFFF;
-  --color-secondary: #F5F5F4;
-  --color-secondary-foreground: #111111;
-  --color-muted-foreground: #57534E;
-  --color-accent: #F5F5F4;
-  --color-accent-foreground: #111111;
-  --color-destructive: #DC2626;
-  --color-border: #E7E5E4;
-  --color-input: #D6D3D1;
-  --color-ring: #111111;
+/* Raw theme variables. Base (light) values live on :root; the dashboard can opt
+   into dark by putting `.dark` on its root wrapper (see below). */
+:root {
+  --radius: 0.625rem;
+
+  --background: #ffffff;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f4;
+  --secondary-foreground: #111111;
+  --muted: #f5f5f4;
+  --muted-foreground: #57534e;
+  --accent: #f5f5f4;
+  --accent-foreground: #111111;
+  --destructive: #dc2626;
+  --border: #e7e5e4;
+  --input: #d6d3d1;
+  --ring: #111111;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #111111;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5f5f4;
+  --sidebar-accent-foreground: #111111;
+  --sidebar-border: #e7e5e4;
+  --sidebar-ring: #111111;
+}
+
+/* Dark palette, scoped to the dashboard wrapper. Portals (dialogs, menus,
+   tooltips, sheets, toasts) escape the wrapper, so mirror the vars for them via
+   body:has() only while the wrapper carries `.dark`. */
+.dashboard-root.dark,
+body:has(.dashboard-root.dark) [data-slot="dropdown-menu-content"],
+body:has(.dashboard-root.dark) [data-slot="dropdown-menu-sub-content"],
+body:has(.dashboard-root.dark) [data-slot="sheet-content"],
+body:has(.dashboard-root.dark) [data-slot="dialog-content"],
+body:has(.dashboard-root.dark) [data-slot="alert-dialog-content"],
+body:has(.dashboard-root.dark) [data-slot="tooltip-content"] {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #171717;
+  --card-foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --primary: #facc15;
+  --primary-foreground: #111111;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --destructive: #f87171;
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 15%);
+  --ring: #facc15;
+  --sidebar: #0f0f0f;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #facc15;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-accent: #1f1f1f;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: rgb(255 255 255 / 12%);
+  --sidebar-ring: #facc15;
+}
+
+@theme inline {
+  /* RollCard marketing tokens (light-only) */
+  --color-ink: #111111;
+  --color-brand: #facc15;
+  --color-brand-dark: #eab308;
+  --color-brand-soft: #fef9c3;
+  --color-subtle: #f5f5f4;
+  --color-line: #e7e5e4;
+
+  /* shadcn semantic tokens, driven by the raw vars above */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 
   --font-sans: var(--font-inter), var(--font-deva), sans-serif;
   --font-mono: var(--font-jetbrains), monospace;
@@ -50,24 +132,52 @@ body {
 
 /* ID card swing (landing hero) */
 @keyframes swing-a {
-  from { transform: rotate(-5deg); }
-  to   { transform: rotate(-1deg); }
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(-1deg);
+  }
 }
 @keyframes swing-b {
-  from { transform: rotate(5deg); }
-  to   { transform: rotate(1deg); }
+  from {
+    transform: rotate(5deg);
+  }
+  to {
+    transform: rotate(1deg);
+  }
 }
-.swing-a { transform-origin: 50% 0; animation: swing-a 3.2s ease-in-out infinite alternate; }
-.swing-b { transform-origin: 50% 0; animation: swing-b 3.8s ease-in-out infinite alternate; }
+.swing-a {
+  transform-origin: 50% 0;
+  animation: swing-a 3.2s ease-in-out infinite alternate;
+}
+.swing-b {
+  transform-origin: 50% 0;
+  animation: swing-b 3.8s ease-in-out infinite alternate;
+}
 
 /* Page change animation */
 @keyframes page-enter {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-.page-enter { animation: page-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.page-enter {
+  animation: page-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .swing-a, .swing-b, .page-enter { animation: none; }
+  html {
+    scroll-behavior: auto;
+  }
+  .swing-a,
+  .swing-b,
+  .page-enter {
+    animation: none;
+  }
 }

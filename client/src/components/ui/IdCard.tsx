@@ -15,7 +15,7 @@ export function IdCard({ name, roll, blood, variant, className = "" }: Props) {
         <span className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold ${dark ? "bg-brand text-ink" : "bg-ink text-brand"}`}>
           Roll {roll}
         </span>
-        <div className="text-center text-xs leading-relaxed text-muted">
+        <div className="text-center text-xs leading-relaxed text-muted-foreground">
           Class 5 · Section A<br />Blood group: {blood}<br />Contact: 98XXXXXXXX
         </div>
       </div>

@@ -1,10 +1,5 @@
-import { AppHeader } from "@/components/layout/AppHeader";
+import { DashboardShell } from "@/components/dashboard/shell";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <AppHeader />
-      {children}
-    </>
-  );
+  return <DashboardShell>{children}</DashboardShell>;
 }

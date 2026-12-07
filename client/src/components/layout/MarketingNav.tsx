@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useLiveQuery } from "dexie-react-hooks";
 import { Building2, GraduationCap, Menu } from "lucide-react";
+import { getActiveProject } from "@/lib/db";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/button";
@@ -23,7 +25,7 @@ import {
 } from "@/components/ui/accordion";
 
 const linkCls =
-  "inline-flex h-10 items-center rounded-md bg-transparent px-3 text-[15px] font-medium text-muted transition-colors hover:bg-transparent hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "inline-flex h-10 items-center rounded-md bg-transparent px-3 text-[15px] font-medium text-muted-foreground transition-colors hover:bg-transparent hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 const useCases = [
   {
@@ -40,6 +42,8 @@ const useCases = [
 
 export function MarketingNav() {
   const [open, setOpen] = useState(false);
+  const project = useLiveQuery(() => getActiveProject(), []);
+  const ctaLabel = project ? "Open dashboard" : "Get started";
   const close = () => setOpen(false);
 
   return (
@@ -92,7 +96,7 @@ export function MarketingNav() {
                               </span>
                               <span className="flex flex-col gap-1">
                                 <span className="text-[15px] font-semibold text-ink">{u.title}</span>
-                                <span className="text-sm leading-relaxed text-muted">{u.text}</span>
+                                <span className="text-sm leading-relaxed text-muted-foreground">{u.text}</span>
                               </span>
                             </Link>
                           </NavigationMenuLink>
@@ -117,7 +121,7 @@ export function MarketingNav() {
             Log in
           </Link>
           <Button asChild className="h-10 px-5 text-[15px]">
-            <Link href="/dashboard">Get started</Link>
+            <Link href="/dashboard">{ctaLabel}</Link>
           </Button>
         </div>
 
@@ -143,7 +147,7 @@ export function MarketingNav() {
                       </AccordionTrigger>
                       <AccordionContent className="flex flex-col gap-1 border-l border-line pl-4">
                         {useCases.map((u) => (
-                          <Link key={u.title} href="/dashboard" onClick={close} className="py-2 text-muted">
+                          <Link key={u.title} href="/dashboard" onClick={close} className="py-2 text-muted-foreground">
                             {u.title}
                           </Link>
                         ))}
@@ -159,7 +163,7 @@ export function MarketingNav() {
                 </nav>
                 <Button asChild className="mt-auto h-12 text-base">
                   <Link href="/dashboard" onClick={close}>
-                    Get started
+                    {ctaLabel}
                   </Link>
                 </Button>
               </div>

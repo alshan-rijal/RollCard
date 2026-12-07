@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
@@ -35,7 +35,7 @@ export default function LoginPage() {
         >
           <div>
             <h1 className="mb-2 text-[30px] font-bold tracking-tight">Welcome back</h1>
-            <p className="text-muted">Log in to your RollCard account.</p>
+            <p className="text-muted-foreground">Log in to your RollCard account.</p>
           </div>
           <Input label="Email" type="email" placeholder="you@school.edu.np" autoComplete="email" />
           <div>
@@ -55,7 +55,7 @@ export default function LoginPage() {
           <Button type="submit" className="h-12 py-0">
             Log in
           </Button>
-          <div className="flex items-center gap-3 text-[13px] text-muted">
+          <div className="flex items-center gap-3 text-[13px] text-muted-foreground">
             <div className="h-px flex-1 bg-line" />
             or
             <div className="h-px flex-1 bg-line" />
@@ -64,7 +64,7 @@ export default function LoginPage() {
           <Button type="button" variant="outline" className="h-12 py-0">
             Continue with Google
           </Button>
-          <p className="text-center text-sm text-muted">
+          <p className="text-center text-sm text-muted-foreground">
             New to RollCard?{" "}
             {/* TODO: not implemented */}
             <a
