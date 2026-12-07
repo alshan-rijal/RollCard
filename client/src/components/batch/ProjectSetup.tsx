@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { db, type OrgType, type Project } from "@/lib/db";
 import { FIELDS, LABELS, defaultFields } from "@/lib/fields";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
+import { Button } from "@/components/ui/ActionButton";
+import { Input } from "@/components/ui/TextField";
 
 type Props = { initial?: Project; onDone?: () => void };
 

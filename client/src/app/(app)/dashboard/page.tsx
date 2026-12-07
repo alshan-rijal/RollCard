@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -6,8 +6,8 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { Plus, Trash2 } from "lucide-react";
 import { db } from "@/lib/db";
 import { FIELDS } from "@/lib/fields";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
+import { Button } from "@/components/ui/ActionButton";
+import { Input } from "@/components/ui/TextField";
 import { ProjectSetup } from "@/components/batch/ProjectSetup";
 import { StatusDot } from "@/components/batch/StatusDot";
 
